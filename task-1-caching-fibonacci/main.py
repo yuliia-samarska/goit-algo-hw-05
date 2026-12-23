@@ -16,3 +16,12 @@ def caching_fibonacci():
         return cache[n]
 
     return fibonacci
+
+fib = caching_fibonacci()
+
+assert fib(0) == 0
+assert fib(1) == 1
+assert fib(10) == 55
+assert fib(15) == 610
+
+print("Усі перевірки пройдено!")
