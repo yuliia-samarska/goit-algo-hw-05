@@ -1,3 +1,6 @@
+from functools import wraps
+
+
 def parse_input(user_input):
     parts = user_input.strip().split()
 
