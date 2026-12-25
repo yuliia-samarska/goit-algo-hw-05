@@ -62,16 +62,14 @@ def change_contact(args, contacts):
     return "Contact updated."
     
 
+@input_error
 def show_phone(args, contacts):
-    if len(args) != 1:
-        return "Invalid command."
-
     name = args[0]
 
     existing_name = find_contact_key(name, contacts)
 
     if existing_name is None:
-        return "Contact not found."
+        raise KeyError(name)
 
     return contacts[existing_name]
 
