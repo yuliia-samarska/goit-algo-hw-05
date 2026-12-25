@@ -74,6 +74,7 @@ def show_phone(args, contacts):
     return contacts[existing_name]
 
 
+@input_error
 def show_all(contacts):
     if not contacts:
         return "No contacts saved."
