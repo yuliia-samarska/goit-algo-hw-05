@@ -48,16 +48,14 @@ def find_contact_key(name, contacts):
     return None
 
 
+@input_error
 def change_contact(args, contacts):
-    if len(args) != 2:
-        return "Invalid command."
-
     name, phone = args
 
     existing_name = find_contact_key(name, contacts)
 
     if existing_name is None:
-        return "Contact not found."
+        raise KeyError(name)
 
     contacts[existing_name] = phone
 
