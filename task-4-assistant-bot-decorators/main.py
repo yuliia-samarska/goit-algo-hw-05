@@ -31,10 +31,8 @@ def input_error(func):
     return inner
 
 
+@input_error
 def add_contact(args, contacts):
-    if len(args) != 2:
-        return "Invalid command."
-
     name, phone = args
 
     contacts[name] = phone
