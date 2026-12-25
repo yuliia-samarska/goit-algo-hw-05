@@ -13,6 +13,24 @@ def parse_input(user_input):
     return command, args
 
 
+def input_error(func):
+    @wraps(func)
+    def inner(*args, **kwargs):
+        try:
+            return func(*args, **kwargs)
+
+        except KeyError:
+            return "Contact not found."
+
+        except ValueError:
+            return "Give me name and phone please."
+
+        except IndexError:
+            return "Enter user name."
+
+    return inner
+
+
 def add_contact(args, contacts):
     if len(args) != 2:
         return "Invalid command."
